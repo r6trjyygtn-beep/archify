@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Archify — Your Fork, Mapped",
+    "output": ".archify/architecture-archify-fork-20261213-193930/archify-fork.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/r6trjyygtn-beep/archify.git",
+      "revision": "e49d268e89f10970039b2e14975a2da39720fa73",
+      "provider": "github"
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    {
+      "id": "you",
+      "type": "external",
+      "label": "You",
+      "sublabel": "idea · plan · codebase",
+      "explanation": "You describe what you want to understand, plan, or share in plain language — no diagram syntax required. A repository is optional: you can start from a description alone.",
+      "sources": [{ "path": "README.md", "line": 72, "end_line": 79 }]
+    },
+    {
+      "id": "agent",
+      "type": "external",
+      "label": "AI Agent",
+      "sublabel": "Cursor · Claude Code · Codex",
+      "explanation": "Your AI agent reads the Archify Skill and does the authoring work in conversation: tracing evidence, writing the typed candidate, and repairing it until every delivery gate passes.",
+      "sources": [{ "path": "README.md", "line": 64, "end_line": 69 }]
+    },
+    {
+      "id": "skill",
+      "type": "backend",
+      "label": "Archify Skill",
+      "sublabel": "SKILL.md authoring guide",
+      "tag": "v3.3.5",
+      "explanation": "The Skill tells the agent how to choose among the 10 diagram types, author a complete candidate directly, and deliver it through finalize instead of hand-drawing SVG.",
+      "sources": [{ "path": "archify/SKILL.md", "line": 40, "end_line": 50 }]
+    },
+    {
+      "id": "candidate",
+      "type": "database",
+      "label": "candidate.json",
+      "sublabel": "typed JSON IR",
+      "explanation": "Every diagram starts as a small typed JSON document: components, relationships, boundaries, and — for a real codebase — source citations pinned to a commit. Schemas define exactly which fields and values are legal.",
+      "sources": [{ "path": "archify/schemas/architecture.schema.json", "line": 1, "end_line": 7 }]
+    },
+    {
+      "id": "cli",
+      "type": "backend",
+      "label": "archify.mjs CLI",
+      "sublabel": "finalize · doctor · demo",
+      "explanation": "One Node.js entry point (Node 18+) loads the command modules for delivery, finalize, browser evidence, and maintenance. The doctor command verifies the whole installation — it passed on your fork.",
+      "sources": [{ "path": "archify/bin/archify.mjs", "line": 12, "end_line": 22 }]
+    },
+    {
+      "id": "renderers",
+      "type": "backend",
+      "label": "10 Renderers",
+      "sublabel": "architecture → waterfall",
+      "explanation": "A dedicated renderer per diagram type — architecture, workflow, sequence, dataflow, lifecycle, ERD, class, tree, timeline, and waterfall — compiles the JSON into layout-checked geometry, plus an Explainer renderer for one-page answers.",
+      "sources": [
+        { "path": "archify/renderers/architecture/render-architecture.mjs", "line": 13, "end_line": 24 },
+        { "path": "archify/SKILL.md", "line": 62, "end_line": 76 }
+      ]
+    },
+    {
+      "id": "gates",
+      "type": "security",
+      "label": "Validation Gates",
+      "sublabel": "validate · deliver · browser-check",
+      "explanation": "finalize stops at the first non-passing gate. A passing receipt proves showcase validation, delivery, strict provenance check, and a real-browser check all passed — a diagram is never shipped on trust.",
+      "sources": [{ "path": "archify/SKILL.md", "line": 44, "end_line": 50 }]
+    },
+    {
+      "id": "html",
+      "type": "frontend",
+      "label": "Standalone HTML",
+      "sublabel": "offline · dark/light · export",
+      "tag": "this file",
+      "explanation": "The deliverable is one self-contained HTML file — the one you are reading. It works offline, switches dark and light themes, and exports PNG, SVG, or a 1080p Story video. No hosted editor or account is needed.",
+      "sources": [{ "path": "archify/assets/template.html", "line": 1, "end_line": 9 }]
+    },
+    {
+      "id": "code-analysis",
+      "type": "backend",
+      "label": "Code Analysis",
+      "sublabel": "Atlas · cycles · hotspots",
+      "explanation": "Built into the same CLI: point code-analysis at a repository and it builds a source-backed diagnosis — dependency cycles, tightly coupled modules, and complexity hotspots, each linked to the code behind it.",
+      "sources": [{ "path": "archify/SKILL.md", "line": 112, "end_line": 115 }]
+    }
+  ],
+  "connections": [
+    { "id": "you-to-agent", "from": "you", "to": "agent", "label": "describe it", "variant": "emphasis" },
+    { "id": "agent-to-skill", "from": "agent", "to": "skill", "label": "follows" },
+    { "id": "skill-to-candidate", "from": "skill", "to": "candidate", "label": "authors" },
+    { "id": "candidate-to-cli", "from": "candidate", "to": "cli", "label": "finalize", "variant": "emphasis" },
+    { "id": "cli-to-renderers", "from": "cli", "to": "renderers", "label": "renders" },
+    { "id": "renderers-to-gates", "from": "renderers", "to": "gates", "label": "checked by" },
+    { "id": "gates-to-html", "from": "gates", "to": "html", "label": "delivers", "variant": "emphasis" },
+    { "id": "cli-to-analysis", "from": "cli", "to": "code-analysis", "label": "code-analysis prepare", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "10 diagram types",
+      "items": [
+        "Architecture, workflow, sequence, dataflow, lifecycle",
+        "ERD, class, tree, timeline, waterfall",
+        "Plus 4-style one-page Explainer answers"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Also in your fork",
+      "items": [
+        "Architecture Diagnosis with interactive Atlas views",
+        "Guided Story walkthroughs with 1080p video export",
+        "archify-pr companion Skill for PR/MR walkthroughs"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "How this map was made",
+      "items": [
+        "Authored from your fork at commit e49d268e",
+        "Every node cites the source lines behind it",
+        "Delivered only after all finalize gates passed"
+      ]
+    }
+  ]
+}

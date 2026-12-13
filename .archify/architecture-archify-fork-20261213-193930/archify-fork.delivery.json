@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "2e5974d8-2da4-429a-ba18-9bea948fac95",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/agent/repos/archify/.archify/architecture-archify-fork-20261213-193930/candidate.json",
+  "output": "/agent/repos/archify/.archify/architecture-archify-fork-20261213-193930/archify-fork.html",
+  "specification": {
+    "sha256": "6e708e36b88d0e4226841559583671792f99239352d142cedab81bf74442e6a0",
+    "bytes": 6333
+  },
+  "artifact": {
+    "sha256": "7b5bc70a673949e3cb30718ff69e7aa397c99eb6836dc076fd5afe7b73af08d2",
+    "bytes": 955398
+  }
+}
