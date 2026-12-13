@@ -33,24 +33,25 @@ function render(t, type, example, mutate) {
   return fs.readFileSync(output, 'utf8');
 }
 
-test('diagram pages carry the feedback colophon and star card unless meta.feedback_links is false', (t) => {
-  const shown = render(t, 'architecture', 'web-app.architecture.json');
-  assert.equal(shown.split(footer).length - 1, 1);
-  assert.ok(shown.includes('id="page-feedback-star-tip"'));
-  for (const link of links) assert.ok(shown.includes(link), link);
-  const hidden = render(t, 'architecture', 'web-app.architecture.json', (spec) => { spec.meta.feedback_links = false; });
+test('diagram pages omit the creator feedback colophon unless meta.feedback_links is true', (t) => {
+  const hidden = render(t, 'architecture', 'web-app.architecture.json');
   assert.ok(!hidden.includes(footer));
   assert.ok(!hidden.includes('mailto:'));
+  assert.ok(!hidden.includes('class="diagram-guide-credit"'));
+  for (const link of links) assert.ok(!hidden.includes(link), link);
+  const shown = render(t, 'architecture', 'web-app.architecture.json', (spec) => { spec.meta.feedback_links = true; });
+  assert.equal(shown.split(footer).length - 1, 1);
+  assert.ok(shown.includes('id="page-feedback-star-tip"'));
 });
 
-test('explainer pages carry the feedback colophon and star card unless meta.feedback_links is false', (t) => {
-  const shown = render(t, 'explainer', 'delivery.explainer.json');
-  assert.equal(shown.split(colophon).length - 1, 1);
-  assert.ok(shown.includes('id="colophon-star-tip"'));
-  for (const link of links) assert.ok(shown.includes(link), link);
-  const hidden = render(t, 'explainer', 'delivery.explainer.json', (spec) => { spec.meta.feedback_links = false; });
+test('explainer pages omit the creator feedback colophon unless meta.feedback_links is true', (t) => {
+  const hidden = render(t, 'explainer', 'delivery.explainer.json');
   assert.ok(!hidden.includes(colophon));
   assert.ok(!hidden.includes('mailto:'));
+  for (const link of links) assert.ok(!hidden.includes(link), link);
+  const shown = render(t, 'explainer', 'delivery.explainer.json', (spec) => { spec.meta.feedback_links = true; });
+  assert.equal(shown.split(colophon).length - 1, 1);
+  assert.ok(shown.includes('id="colophon-star-tip"'));
 });
 
 test('story studio follows the source diagram feedback setting', (t) => {
@@ -58,6 +59,7 @@ test('story studio follows the source diagram feedback setting', (t) => {
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const renderHtml = (feedbackLinks, name) => {
     const spec = JSON.parse(fs.readFileSync(path.join(repoRoot, 'archify/examples/web-app.architecture.json'), 'utf8'));
+    if (feedbackLinks === true) spec.meta.feedback_links = true;
     if (feedbackLinks === false) spec.meta.feedback_links = false;
     const input = path.join(dir, `${name}.json`);
     const output = path.join(dir, `${name}.html`);

@@ -55,7 +55,10 @@ function silent(reason) {
 }
 
 function updatesDisabled() {
-  return process.env.ARCHIFY_UPDATE_CHECK_DISABLED === '1';
+  // This private fork never contacts the upstream update manifest unless the
+  // operator explicitly opts in. ARCHIFY_UPDATE_CHECK_DISABLED=1 still wins.
+  if (process.env.ARCHIFY_UPDATE_CHECK_DISABLED === '1') return true;
+  return process.env.ARCHIFY_UPDATE_CHECK_ENABLED !== '1';
 }
 
 function isPlainObject(value) {

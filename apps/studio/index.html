@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#020617">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Pocket Maps">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data: blob:; media-src 'none'; object-src 'none'; frame-src 'none'; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'">
+  <title>Pocket Maps</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-180.png">
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <p class="kicker">On this iPhone only</p>
+      <h1>Pocket Maps</h1>
+      <p class="lede">Draw a map, keep it here. No account with the original project. No update pings. Files you export stay on the phone unless you share them.</p>
+    </header>
+    <main class="screens">
+      <section id="screen-maps" class="screen active">
+        <span class="lock">Local storage · offline</span>
+        <div id="map-list" class="list"></div>
+        <div class="row">
+          <button class="primary" id="new-map" type="button">New map</button>
+          <label class="card import-file">
+            Import JSON
+            <input id="import-file" type="file" accept="application/json" hidden>
+          </label>
+        </div>
+      </section>
+      <section id="screen-editor" class="screen">
+        <div class="field">
+          <label for="map-title">Title</label>
+          <input id="map-title" maxlength="80" autocomplete="off">
+        </div>
+        <p class="legend">Drag a box. Tap it to rename.</p>
+        <div id="canvas" class="canvas-wrap"></div>
+        <div class="row">
+          <button class="primary" id="add-node" type="button">Add part</button>
+          <button id="export-json" type="button">Export JSON</button>
+          <button id="export-html" type="button">Export HTML</button>
+          <button class="danger" id="delete-map" type="button">Delete map</button>
+        </div>
+      </section>
+      <section id="screen-install" class="screen">
+        <ol class="steps">
+          <li><span class="step-title">Open this page in Safari</span> Chrome’s Add to Home Screen is fine too, but Safari is the most reliable on iPhone.</li>
+          <li><span class="step-title">Add it to your Home Screen</span> Tap Share, then Add to Home Screen.</li>
+          <li><span class="step-title">Open the icon</span> It launches full screen, works offline, and keeps maps in this phone’s storage.</li>
+        </ol>
+      </section>
+      <section id="screen-privacy" class="screen privacy">
+        <p>This app does not call the original project’s website, GitHub, email, or update feed. Maps live in this browser’s IndexedDB on this device.</p>
+        <p>The published link is meant to stay private to you. Confirm that when you publish. Anyone you send the link to could open it if the app is public.</p>
+        <p>Apache-2.0 still requires keeping the original copyright notices in the source repository. That is a license notice in files, not a live connection.</p>
+        <p>GitHub will still show that the code repository was forked. That badge is GitHub’s, not a phone-home from this app.</p>
+      </section>
+    </main>
+    <nav class="tabs" aria-label="App sections">
+      <button type="button" data-screen="maps" aria-current="page">Maps</button>
+      <button type="button" data-screen="editor">Editor</button>
+      <button type="button" data-screen="install">Install</button>
+      <button type="button" data-screen="privacy">Privacy</button>
+    </nav>
+  </div>
+  <div id="sheet" class="sheet" role="dialog" aria-label="Edit part">
+    <h3>Edit part</h3>
+    <div class="field">
+      <label for="node-label">Label</label>
+      <input id="node-label" maxlength="40" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="node-sublabel">Note</label>
+      <input id="node-sublabel" maxlength="48" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="node-type">Kind</label>
+      <select id="node-type">
+        <option value="external">Person / outside</option>
+        <option value="frontend">Interface</option>
+        <option value="backend">Logic</option>
+        <option value="database">Store</option>
+        <option value="cloud">Host</option>
+        <option value="security">Gate</option>
+        <option value="messagebus">Queue</option>
+      </select>
+    </div>
+    <div class="row">
+      <button class="primary" id="save-node" type="button">Save</button>
+      <button class="danger" id="delete-node" type="button">Remove part</button>
+    </div>
+  </div>
+  <div id="toast" role="status"></div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "pocket-maps",
+  "private": true,
+  "description": "Private, on-device iPhone web app for local architecture maps. No upstream network.",
+  "scripts": {
+    "start": "python3 -m http.server 4173 --bind 127.0.0.1"
+  }
+}

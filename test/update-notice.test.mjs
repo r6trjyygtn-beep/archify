@@ -8,6 +8,8 @@ import test from 'node:test';
 import { parse } from 'parse5';
 import { fileURLToPath } from 'node:url';
 
+process.env.ARCHIFY_UPDATE_CHECK_ENABLED = '1';
+
 import { checkForUpdate, readCachedUpdate, setUpdatePreference } from '../archify/scripts/check-update.mjs';
 import {
   injectUpdateNotice,

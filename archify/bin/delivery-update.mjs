@@ -66,7 +66,9 @@ export function startDeliveryUpdateCheck({
   env = process.env, deadlineMs = DEADLINE_MS, refreshDeadlineMs = REFRESH_DEADLINE_MS,
   checkerPath = childPath, onBackgroundRefresh,
 } = {}) {
-  if (env.ARCHIFY_UPDATE_CHECK_DISABLED === '1') return Promise.resolve(unavailable('disabled'));
+  if (env.ARCHIFY_UPDATE_CHECK_DISABLED === '1' || env.ARCHIFY_UPDATE_CHECK_ENABLED !== '1') {
+    return Promise.resolve(unavailable('disabled'));
+  }
   const refreshMs = Math.max(deadlineMs, refreshDeadlineMs);
   return new Promise((resolve) => {
     let child;

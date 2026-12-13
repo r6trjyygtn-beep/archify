@@ -8,6 +8,8 @@ import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
+process.env.ARCHIFY_UPDATE_CHECK_ENABLED = '1';
+
 import {
   checkForUpdate,
   isMainModule,

@@ -35,17 +35,14 @@ function fixture() {
 }
 const resources = () => ({preparedSources:{sources:{'code-source':{...source,revision:'abc123',text:'const value = "<actual>";\nreturn value;'},external:{title:'External',url:'https://example.org'},example:{title:'Example'},inference:{title:'Inference',text:'This is an inference'},measurement:{title:'Measured',text:'3 ms',method:'One local sample'}},assets:{image:{dataUrl:'data:image/png;base64,iVBORw0KGgo=',sha256:'asset-hash',bytes:8,mime:'image/png'}},dependencies:[]},preparedDiagrams:{diagrams:{'native-diagram':diagram},dependencies:[]}});
 
-test('Markdown feedback_links=false removes feedback links from the rendered Explainer', () => {
+test('Markdown omits creator feedback links unless feedback_links=true', () => {
   const source = '# Title\n\nAnswer.\n\n@meta locale=en\n\n## Why?\n\nDetails.';
-  const withoutFeedback = source.replace('@meta locale=en', '@meta locale=en feedback_links=false');
-  const parsed = parseExplainer(withoutFeedback);
+  const withFeedback = source.replace('@meta locale=en', '@meta locale=en feedback_links=true');
+  const parsed = parseExplainer(source);
   assert.ok(parsed.document, JSON.stringify(parsed.diagnostics));
-  assert.equal(parsed.document.meta.feedback_links, false);
   const feedbackLink = /<a\b[^>]*href="https:\/\/github\.com\/tt-a1i\/archify\/issues\/new\/choose"/;
-  assert.match(renderExplainer(parseExplainer(source).document), feedbackLink);
-  const html = renderExplainer(parsed.document);
-  assert.doesNotMatch(html, feedbackLink);
-  assert.doesNotMatch(html, /<(?:details|a)\b[^>]*(?:data-feedback-menu|class="colophon-star")/);
+  assert.doesNotMatch(renderExplainer(parsed.document), feedbackLink);
+  assert.match(renderExplainer(parseExplainer(withFeedback).document), feedbackLink);
 });
 
 test('renderer: every shape remains statically readable and authored text cannot become markup',()=>{

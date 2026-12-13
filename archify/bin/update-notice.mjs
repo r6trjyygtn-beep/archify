@@ -74,7 +74,7 @@ export async function resolveUpdateNotice({
   // finalize disables the delivery child's own network check and supplies the
   // notice it read with the caller's environment instead.
   if (Object.hasOwn(env, UPDATE_NOTICE_ENV)) return parseSuppliedUpdateNotice(env[UPDATE_NOTICE_ENV]);
-  if (env.ARCHIFY_UPDATE_CHECK_DISABLED === '1') return null;
+  if (env.ARCHIFY_UPDATE_CHECK_DISABLED === '1' || env.ARCHIFY_UPDATE_CHECK_ENABLED !== '1') return null;
   let timer;
   try {
     const result = await Promise.race([

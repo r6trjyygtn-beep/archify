@@ -243,7 +243,7 @@ export function renderDiagramHtml({ template, diagramType, meta, svg, cards, sou
     locale: meta.locale,
     visualPreset: meta.visual_preset || 'classic',
     diagramButton: diagramType === 'architecture' && Boolean(meta.repository),
-    feedbackLinks: meta.feedback_links !== false,
+    feedbackLinks: meta.feedback_links === true,
     sourceEvidence,
     explanations: diagram ? collectExplanations(diagramType, diagram) : null,
     payloads: diagram ? collectPayloads(diagramType, diagram) : null,

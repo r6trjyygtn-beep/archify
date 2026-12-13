@@ -7,6 +7,8 @@ import { spawn, spawnSync } from 'node:child_process';
 import test from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
+process.env.ARCHIFY_UPDATE_CHECK_ENABLED = '1';
+
 import { checkForUpdate, readCachedUpdate, setUpdatePreference } from '../archify/scripts/check-update.mjs';
 import { startDeliveryUpdateCheck } from '../archify/bin/delivery-update.mjs';
 import { runFinalize } from '../archify/bin/finalize.mjs';

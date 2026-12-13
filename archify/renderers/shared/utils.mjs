@@ -159,7 +159,7 @@ export function applyTemplate(template, {
   locale,
   visualPreset = 'classic',
   diagramButton = false,
-  feedbackLinks = true,
+  feedbackLinks = false,
   sourceEvidence = null,
   explanations = null,
   payloads = null,
@@ -209,7 +209,8 @@ export function applyTemplate(template, {
     ? `<p class="subtitle">${esc(subtitle)}</p>`
     : '';
   const i18nData = `    <script id="archify-i18n-data" type="application/json">${i18nJson}</script>`;
-  return localizeTemplate(template.replace(DIAGNOSIS_SECTION_RE, (_match, section) => diagramButton ? section : '').replace(FEEDBACK_SECTION_RE, (_match, section) => feedbackLinks ? section : ''), resolvedLocale)
+  const CREDIT_RE = /<a class="diagram-guide-credit"[\s\S]*?<\/a>/;
+  return localizeTemplate(template.replace(DIAGNOSIS_SECTION_RE, (_match, section) => diagramButton ? section : '').replace(FEEDBACK_SECTION_RE, (_match, section) => feedbackLinks ? section : '').replace(CREDIT_RE, (match) => feedbackLinks ? match : ''), resolvedLocale)
     .replace(I18N_PLACEHOLDER, () => i18nData)
     .replace(TEMPLATE_PLACEHOLDERS[0], () => `<html lang="${esc(resolvedLocale)}" data-theme="dark" data-preset="${esc(visualPreset)}">`)
     .replace(TEMPLATE_PLACEHOLDERS[1], () => `<title>${esc(translateMessage(resolvedLocale, 'page.title', { title }))}</title>`)
